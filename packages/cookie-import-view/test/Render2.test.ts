@@ -31,10 +31,10 @@ test('does not announce during a regular render', async () => {
 })
 
 test('queues commands when connected to the renderer process', async () => {
-  const invocations: any[] = []
+  const invocations: (readonly unknown[])[] = []
   const mockRpc = {
     dispose: async () => {},
-    invoke: async (method: string, ...params: readonly any[]) => {
+    invoke: async (method: string, ...params: readonly unknown[]) => {
       invocations.push([method, ...params])
       return 99
     },

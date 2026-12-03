@@ -2,8 +2,8 @@
 import { beforeEach, expect, jest, test } from '@jest/globals'
 import type { CookieImportViewState } from '../src/parts/CookieImportViewState/CookieImportViewState.ts'
 
-const getCookies = jest.fn<() => Promise<readonly any[]>>()
-const addCookies = jest.fn<(cookies: readonly any[]) => Promise<{ readonly added: number; readonly failed: number }>>()
+const getCookies = jest.fn<() => Promise<readonly unknown[]>>()
+const addCookies = jest.fn<(cookies: readonly unknown[]) => Promise<{ readonly added: number; readonly failed: number }>>()
 
 jest.unstable_mockModule('../src/parts/CookieImportProcess/CookieImportProcess.ts', () => ({ getCookies }))
 jest.unstable_mockModule('../src/parts/MainProcess/MainProcess.ts', () => ({ addCookies }))

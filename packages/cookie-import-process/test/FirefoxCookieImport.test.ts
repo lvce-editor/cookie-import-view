@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 const temporaryDirectories: string[] = []
-const readCookies = jest.fn<(path: string) => readonly any[]>()
+const readCookies = jest.fn<(path: string) => readonly unknown[]>()
 
 jest.unstable_mockModule('../src/parts/FirefoxCookieDatabase/FirefoxCookieDatabase.ts', () => ({ readCookies }))
 
@@ -43,7 +43,7 @@ const createFirefoxProfile = (): string => {
   return firefoxDataDirectory
 }
 
-const createCookie = (values: Readonly<Record<string, unknown>> = {}): any => ({
+const createCookie = (values: Readonly<Record<string, unknown>> = {}): unknown => ({
   expiry: Math.floor(Date.now() / 1000) + 3600,
   host: 'example.com',
   isHttpOnly: 0,

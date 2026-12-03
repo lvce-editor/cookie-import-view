@@ -3,7 +3,7 @@ import { expect, jest, test } from '@jest/globals'
 
 const getCookieDatabasePath = jest.fn<(path: string) => string>(() => '/firefox/cookies.sqlite')
 const getFirefoxDataDirectory = jest.fn(() => '/firefox')
-const readCookies = jest.fn<(path: string) => readonly any[]>(() => [])
+const readCookies = jest.fn<(path: string) => readonly unknown[]>(() => [])
 
 jest.unstable_mockModule('../src/parts/FirefoxCookieProfile/FirefoxCookieProfile.ts', () => ({
   getCookieDatabasePath,

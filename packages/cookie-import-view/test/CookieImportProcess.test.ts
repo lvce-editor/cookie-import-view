@@ -1,10 +1,10 @@
 /* eslint-disable jest/no-restricted-jest-methods */
 import { expect, jest, test } from '@jest/globals'
 
-const invoke = jest.fn<(method: string) => Promise<any>>()
-const invokeAndTransfer = jest.fn<(...args: readonly any[]) => Promise<void>>()
+const invoke = jest.fn<(method: string) => Promise<unknown>>()
+const invokeAndTransfer = jest.fn<(...args: readonly unknown[]) => Promise<void>>()
 const state: { send: ((port: MessagePort) => Promise<void>) | undefined } = { send: undefined }
-const create = jest.fn(async (options: any) => {
+const create = jest.fn(async (options: { readonly send: (port: MessagePort) => Promise<void> }) => {
   const { send } = options
   state.send = send
   return { invoke }
