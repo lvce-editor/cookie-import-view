@@ -1,11 +1,13 @@
 {
   "compilerOptions": {
+    "noFallthroughCasesInSwitch": true,
+    "libReplacement": false,
     "assumeChangesOnlyAffectDirectDependencies": true,
     "lib": ["esnext", "webworker"],
     "target": "esnext",
     "types": ["node"],
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
     "noEmit": true,
     "isolatedModules": true,
     "strict": true,

@@ -3,10 +3,12 @@ import * as CookieImportViewStates from '../CookieImportViewStates/CookieImportV
 import { getCookieImportViewVirtualDom } from '../GetCookieImportViewVirtualDom/GetCookieImportViewVirtualDom.ts'
 import * as RendererProcess from '../RendererProcess/RendererProcess.ts'
 
-export const render2 = async (uid: number, _diffResult: readonly number[]): Promise<readonly any[]> => {
+type RenderCommand = readonly [method: string, ...args: readonly unknown[]]
+
+export const render2 = async (uid: number, _diffResult: readonly number[]): Promise<readonly RenderCommand[]> => {
   const { newState, oldState } = CookieImportViewStates.get(uid)
   CookieImportViewStates.set(uid, newState, newState)
-  const commands: any[] = [[ViewletCommand.SetDom2, uid, getCookieImportViewVirtualDom()]]
+  const commands: RenderCommand[] = [[ViewletCommand.SetDom2, uid, getCookieImportViewVirtualDom()]]
   if (newState.announcementVersion !== oldState.announcementVersion) {
     commands.push(['Viewlet.ariaAnnounce', newState.announcement])
   }

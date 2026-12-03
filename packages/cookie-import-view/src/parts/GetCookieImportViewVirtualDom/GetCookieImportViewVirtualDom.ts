@@ -6,8 +6,6 @@ import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEven
 import { getFirefoxIconVirtualDom } from '../GetFirefoxIconVirtualDom/GetFirefoxIconVirtualDom.ts'
 import { getSelectField } from '../GetSelectField/GetSelectField.ts'
 
-// cspell:ignore soundcloud
-
 const rootNode: VirtualDomNode = {
   childCount: 2,
   className: mergeClassNames(ClassNames.Viewlet, ClassNames.CookieImportView),
@@ -57,7 +55,7 @@ const websiteField: readonly VirtualDomNode[] = [
     id: 'CookieImportWebsite',
     inputType: 'text',
     name: 'website',
-    placeholder: 'soundcloud.com',
+    placeholder: CookieImportViewStrings.websiteExample(),
     type: VirtualDomElements.Input,
   },
 ]

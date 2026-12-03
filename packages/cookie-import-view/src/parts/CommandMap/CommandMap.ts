@@ -1,3 +1,4 @@
+import type { RenderedEventListener } from '../RenderEventListeners/RenderEventListeners.ts'
 import * as CookieImportViewStates from '../CookieImportViewStates/CookieImportViewStates.ts'
 import * as Create from '../Create/Create.ts'
 import * as Diff2 from '../Diff2/Diff2.ts'
@@ -11,6 +12,8 @@ import * as Resize from '../Resize/Resize.ts'
 const handleDirectMessagePort = (port: MessagePort, setAsRendererProcess?: boolean): Promise<void> =>
   handleMessagePort(port, commandMap, setAsRendererProcess)
 
+const { renderEventListeners }: { readonly renderEventListeners: () => readonly RenderedEventListener[] } = RenderEventListeners
+
 export const commandMap = {
   'CookieImportView.create': Create.create,
   'CookieImportView.diff2': Diff2.diff2,
@@ -20,6 +23,6 @@ export const commandMap = {
   'CookieImportView.handleMessagePort': handleDirectMessagePort,
   'CookieImportView.loadContent': CookieImportViewStates.wrapCommand(LoadContent.loadContent),
   'CookieImportView.render2': Render2.render2,
-  'CookieImportView.renderEventListeners': RenderEventListeners.renderEventListeners,
+  'CookieImportView.renderEventListeners': renderEventListeners,
   'CookieImportView.resize': CookieImportViewStates.wrapCommand(Resize.resize),
 }

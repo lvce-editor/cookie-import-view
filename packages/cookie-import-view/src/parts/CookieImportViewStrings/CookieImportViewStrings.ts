@@ -36,3 +36,7 @@ export const importFirefoxCookies = (): string => {
 export const website = (): string => {
   return I18nString.i18nString(UiStrings.Website)
 }
+
+export const websiteExample = (): string => {
+  return I18nString.i18nString(UiStrings.WebsiteExample)
+}
