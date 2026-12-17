@@ -4,8 +4,8 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'cookie-import-view.open'
 
-export const test: Test = async ({ Command, expect, Locator }) => {
-  await Command.execute('Main.openUri', 'cookie-import-view:///')
+export const test: Test = async ({ expect, Locator, Main }) => {
+  await Main.openUri('cookie-import-view:///')
 
   const root = Locator('.CookieImportView')
   const title = root.locator('h1')
