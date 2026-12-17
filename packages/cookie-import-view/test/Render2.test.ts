@@ -1,9 +1,13 @@
 import type { Rpc } from '@lvce-editor/rpc'
-import { expect, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import type { CookieImportViewState } from '../src/parts/CookieImportViewState/CookieImportViewState.ts'
 import * as CookieImportViewStates from '../src/parts/CookieImportViewStates/CookieImportViewStates.ts'
 import { render2 } from '../src/parts/Render2/Render2.ts'
 import * as RendererProcess from '../src/parts/RendererProcess/RendererProcess.ts'
+
+beforeEach(() => {
+  CookieImportViewStates.clear()
+})
 
 const createState = (announcementVersion: number): CookieImportViewState => ({
   announcement: 'Test announcement',
