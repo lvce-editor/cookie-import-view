@@ -69,9 +69,9 @@ export const getCookieDatabasePath = (firefoxDataDirectory: string): string => {
   }
   const profiles = Object.entries(sections).filter(([name, profile]) => name.startsWith('Profile') && profile.Path)
   const installs = Object.entries(sections).filter(([name, install]) => name.startsWith('Install') && install.Default)
-  const installDefault = (installs.find(([, install]) => install.Locked === '1') || installs[0])?.[1].Default
+  const installDefault = (installs.find(([, install]) => install.Locked === '1') || installs.at(0))?.[1].Default
   const selected =
-    profiles.find(([, profile]) => profile.Path === installDefault) || profiles.find(([, profile]) => profile.Default === '1') || profiles[0]
+    profiles.find(([, profile]) => profile.Path === installDefault) || profiles.find(([, profile]) => profile.Default === '1') || profiles.at(0)
   if (!selected) {
     throw new Error('Firefox profile metadata does not contain a profile')
   }
