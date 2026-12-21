@@ -14,7 +14,7 @@ jest.unstable_mockModule('../src/parts/FirefoxCookieDatabase/FirefoxCookieDataba
 const FirefoxCookieImport = await import('../src/parts/FirefoxCookieImport/FirefoxCookieImport.ts')
 
 test('gets cookies from the default Firefox directory', () => {
-  expect(FirefoxCookieImport.getCookies()).toEqual([])
+  expect(FirefoxCookieImport.getCookies()).toStrictEqual([])
   expect(getCookieDatabasePath).toHaveBeenCalledWith('/firefox')
   expect(readCookies).toHaveBeenCalledWith('/firefox/cookies.sqlite')
 })

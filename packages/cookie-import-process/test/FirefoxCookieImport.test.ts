@@ -72,7 +72,7 @@ test('returns converted cookies from the active Firefox profile', () => {
     createCookie({ name: 'container', originAttributes: '^userContextId=1' }),
   ])
 
-  expect(FirefoxCookieImport.getCookiesFromDirectory(firefoxDataDirectory)).toEqual([
+  expect(FirefoxCookieImport.getCookiesFromDirectory(firefoxDataDirectory)).toStrictEqual([
     {
       domain: '.example.com',
       expirationDate: expect.any(Number),
