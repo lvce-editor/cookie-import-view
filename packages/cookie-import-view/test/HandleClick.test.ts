@@ -27,7 +27,7 @@ beforeEach(() => {
 })
 
 test('keeps the choose profile action as a placeholder', async () => {
-  await expect(handleClick(state, 'choose-profile')).resolves.toEqual({
+  await expect(handleClick(state, 'choose-profile')).resolves.toStrictEqual({
     ...state,
     announcement: 'Not implemented',
     announcementVersion: 1,
@@ -39,7 +39,7 @@ test('reads Firefox cookies in the process and adds them in the main process', a
   getCookies.mockResolvedValue(cookies)
   addCookies.mockResolvedValue({ added: 1, failed: 0 })
 
-  await expect(handleClick(state, 'import-cookies')).resolves.toEqual({
+  await expect(handleClick(state, 'import-cookies')).resolves.toStrictEqual({
     ...state,
     announcement: 'Imported 1 cookies.',
     announcementVersion: 1,

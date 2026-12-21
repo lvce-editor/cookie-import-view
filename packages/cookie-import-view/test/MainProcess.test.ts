@@ -30,7 +30,7 @@ test('adds cookies over a lazily transferred main-process port', async () => {
   ]
   invoke.mockResolvedValue({ added: 1, failed: 0 })
 
-  await expect(MainProcess.addCookies(cookies)).resolves.toEqual({ added: 1, failed: 0 })
+  await expect(MainProcess.addCookies(cookies)).resolves.toStrictEqual({ added: 1, failed: 0 })
   expect(invoke).toHaveBeenCalledWith('ElectronWebContentsView.addCookies', cookies)
 
   const port = {} as MessagePort

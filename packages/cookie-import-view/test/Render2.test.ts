@@ -47,7 +47,7 @@ test('queues commands when connected to the renderer process', async () => {
   RendererProcess.set(mockRpc)
   CookieImportViewStates.set(42, createState(0), createState(1))
 
-  await expect(render2(42, [1])).resolves.toEqual([['Viewlet.commitPending', 42, 99]])
+  await expect(render2(42, [1])).resolves.toStrictEqual([['Viewlet.commitPending', 42, 99]])
   expect(invocations).toHaveLength(1)
   expect(invocations[0][0]).toBe('Viewlet.queueCommands')
   expect(invocations[0][1]).toBe(42)

@@ -14,7 +14,7 @@ const row = {
 }
 
 test('converts IPv6 and same-site values', () => {
-  expect(convert(row, 100)).toEqual({
+  expect(convert(row, 100)).toStrictEqual({
     expirationDate: 200,
     httpOnly: false,
     name: 'session',
